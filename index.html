@@ -54,10 +54,10 @@
 
     main, footer {
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
-    /* ===== HERO ===== */
+    /* HERO */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -78,17 +78,12 @@
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 22px rgba(255, 0, 229, 0.55));
       margin-bottom: 1rem;
-      animation: glow 3s ease-in-out infinite alternate;
-    }
-    @keyframes glow {
-      from { filter: drop-shadow(0 0 20px rgba(255, 0, 229, 0.5)); }
-      to   { filter: drop-shadow(0 0 32px rgba(0, 229, 255, 0.75)); }
     }
 
     .subtitle {
       font-size: clamp(0.95rem, 2.2vw, 1.3rem);
       color: #a1a1aa;
-      margin-bottom: 1.6rem;
+      margin-bottom: 1.5rem;
       max-width: 640px;
       line-height: 1.5;
     }
@@ -98,7 +93,7 @@
       flex-wrap: wrap;
       gap: 12px;
       justify-content: center;
-      margin-bottom: 2.8rem;
+      margin-bottom: 2.4rem;
     }
     .badge {
       display: inline-flex;
@@ -111,7 +106,6 @@
       color: #e4e4e7;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
     }
     .badge .dot {
       width: 8px;
@@ -125,71 +119,43 @@
       box-shadow: 0 0 10px #ff00e5;
     }
 
-    /* Большая кнопка скачать */
+    /* КНОПКА СКАЧАТЬ */
     .download-btn {
-      position: relative;
-      display: inline-flex;
+      display: inline-flex !important;
       align-items: center;
+      justify-content: center;
       gap: 16px;
-      padding: 28px 68px;
+      padding: 26px 68px;
       font-size: clamp(1.3rem, 3.2vw, 1.85rem);
       font-weight: 800;
-      color: #fff;
+      color: #fff !important;
       text-decoration: none;
       border-radius: 999px;
       background: linear-gradient(135deg, #ff00e5, #8b5cf6, #00e5ff);
-      background-size: 200% 200%;
       box-shadow:
-        0 0 30px rgba(255, 0, 229, 0.6),
-        0 0 60px rgba(139, 92, 246, 0.4),
-        inset 0 0 20px rgba(255, 255, 255, 0.1);
-      transition: all 0.3s ease;
-      animation: btnPulse 2.5s ease-in-out infinite, btnGradient 4s ease infinite;
+        0 0 30px rgba(255, 0, 229, 0.7),
+        0 0 70px rgba(0, 229, 255, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
       cursor: pointer;
-    }
-    .download-btn svg {
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
+      z-index: 3;
     }
     .download-btn:hover {
       transform: scale(1.06);
       box-shadow:
-        0 0 50px rgba(255, 0, 229, 0.9),
-        0 0 90px rgba(0, 229, 255, 0.7),
-        inset 0 0 25px rgba(255, 255, 255, 0.2);
+        0 0 50px rgba(255, 0, 229, 0.95),
+        0 0 100px rgba(0, 229, 255, 0.75);
     }
     .download-btn:active { transform: scale(0.98); }
 
-    @keyframes btnPulse {
-      0%, 100% {
-        box-shadow:
-          0 0 30px rgba(255, 0, 229, 0.6),
-          0 0 60px rgba(139, 92, 246, 0.4),
-          inset 0 0 20px rgba(255, 255, 255, 0.1);
-      }
-      50% {
-        box-shadow:
-          0 0 50px rgba(255, 0, 229, 0.9),
-          0 0 90px rgba(0, 229, 255, 0.7),
-          inset 0 0 20px rgba(255, 255, 255, 0.15);
-      }
-    }
-    @keyframes btnGradient {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
     .hint {
-      margin-top: 2.2rem;
+      margin-top: 1.8rem;
       font-size: 0.9rem;
       color: #71717a;
       min-height: 1.4em;
     }
     .hint strong { color: #00e5ff; font-weight: 600; }
 
-    /* ===== ABOUT / TECH ===== */
+    /* СЕКЦИИ */
     .section {
       max-width: 1120px;
       margin: 0 auto;
@@ -200,10 +166,7 @@
       font-size: clamp(1.6rem, 4vw, 2.4rem);
       font-weight: 800;
       margin-bottom: 14px;
-      background: linear-gradient(135deg, #fff, #a1a1aa);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #fff;
     }
     .section-sub {
       text-align: center;
@@ -223,12 +186,6 @@
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 20px;
       padding: 28px 24px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(0, 229, 255, 0.45);
-      box-shadow: 0 0 30px rgba(0, 229, 255, 0.14);
     }
     .card h3 {
       font-size: 1.15rem;
@@ -241,28 +198,19 @@
       line-height: 1.55;
     }
 
-    /* ===== SCREENSHOTS ===== */
+    /* СКРИНШОТЫ */
     .gallery {
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
     }
     .shot {
-      position: relative;
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: #0d091a;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
       cursor: zoom-in;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .shot:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 0, 229, 0.55);
-      box-shadow:
-        0 0 40px rgba(255, 0, 229, 0.25),
-        0 24px 70px rgba(0, 0, 0, 0.65);
     }
     .shot img {
       display: block;
@@ -277,12 +225,11 @@
       background: rgba(255, 255, 255, 0.03);
     }
 
-    /* Лайтбокс */
+    /* ЛАЙТБОКС */
     .lightbox {
       position: fixed;
       inset: 0;
       background: rgba(3, 0, 12, 0.92);
-      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -296,10 +243,9 @@
       max-height: 92vh;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 0 60px rgba(0, 229, 255, 0.25);
     }
 
-    /* ===== FOOTER ===== */
+    /* ПОДВАЛ */
     footer {
       padding: 40px 20px 48px;
       text-align: center;
@@ -309,7 +255,7 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 16px;
       justify-content: center;
       margin-bottom: 24px;
       font-size: 0.95rem;
@@ -319,14 +265,12 @@
       text-decoration: none;
       padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(255, 255, 255, 0.03);
-      transition: all 0.25s ease;
     }
     .footer-links a:hover {
       color: #fff;
       border-color: rgba(0, 229, 255, 0.5);
-      box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
     }
     footer .made-by {
       font-size: 1.05rem;
@@ -361,17 +305,12 @@
         <span class="badge"><span class="dot"></span>Chrome Extensions</span>
       </div>
 
-      <!-- Кнопка напрямую качает .exe из последнего релиза -->
+      <!-- КНОПКА СКАЧАТЬ -->
       <a class="download-btn"
          id="download-btn"
          href="https://github.com/mattelo645/neonweb-browser/releases/latest"
          rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        СКАЧАТЬ
+        ⬇ СКАЧАТЬ
       </a>
 
       <p class="hint" id="download-hint">Загрузка информации о последнем релизе…</p>
@@ -387,15 +326,15 @@
       <div class="cards">
         <div class="card">
           <h3>⚡ Edge Chromium внутри</h3>
-          <p>Мощный движок Chromium от Microsoft Edge обеспечивает мгновенную загрузку страниц, поддержку современных веб-стандартов и плавную работу интерфейса.</p>
+          <p>Мощный движок Chromium от Microsoft Edge обеспечивает мгновенную загрузку страниц и плавную работу интерфейса.</p>
         </div>
         <div class="card">
           <h3>💻 Написан на C#</h3>
-          <p>Нативная логика браузера реализована на C#: быстрый запуск, отзывчивое управление окнами, вкладками и интеграция с системой.</p>
+          <p>Нативная логика браузера реализована на C#: быстрый запуск и отзывчивое управление окнами и вкладками.</p>
         </div>
         <div class="card">
           <h3>🧩 Поддержка расширений</h3>
-          <p>Устанавливайте любимые расширения прямо из Chrome Web Store — например, блокировщики рекламы и YouTube-утилиты.</p>
+          <p>Устанавливайте расширения прямо из Chrome Web Store — например, блокировщики рекламы.</p>
         </div>
       </div>
     </section>
@@ -403,18 +342,16 @@
     <!-- СКРИНШОТЫ -->
     <section class="section">
       <h2 class="section-title">Скриншоты</h2>
-      <p class="section-sub">
-        Тёмная неоновая тема, аккуратный интерфейс и работа с расширениями — посмотри, как выглядит Neon Web Browser.
-      </p>
+      <p class="section-sub">Тёмная неоновая тема, аккуратный интерфейс и поддержка расширений.</p>
 
       <div class="gallery">
         <figure class="shot" onclick="openLightbox(this)">
-          <img src="screenshots/screen-1.png" alt="Neon Web Browser — стартовая страница Google и панель расширения SBlock YouTube" loading="lazy" />
+          <img src="screenshots/screen-1.png" alt="Главное окно и панель SBlock YouTube" loading="lazy" />
           <figcaption class="shot-caption">Главное окно и панель блокировщика рекламы SBlock YouTube</figcaption>
         </figure>
 
         <figure class="shot" onclick="openLightbox(this)">
-          <img src="screenshots/screen-2.png" alt="Neon Web Browser — чистое окно браузера с адресной строкой" loading="lazy" />
+          <img src="screenshots/screen-2.png" alt="Чистое окно браузера с адресной строкой" loading="lazy" />
           <figcaption class="shot-caption">Чистый тёмный интерфейс браузера и адресная строка</figcaption>
         </figure>
 
@@ -426,7 +363,6 @@
     </section>
   </main>
 
-  <!-- Лайтбокс -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img id="lightbox-img" src="" alt="Увеличенный скриншот" />
   </div>
@@ -446,7 +382,6 @@
   </footer>
 
   <script>
-    // Лайтбокс
     function openLightbox(el) {
       const img = el.querySelector('img');
       document.getElementById('lightbox-img').src = img.src;
@@ -459,31 +394,26 @@
       if (e.key === 'Escape') closeLightbox();
     });
 
-    // Автополучение .exe из последнего релиза GitHub
     (async function loadLatestReleaseExe() {
       const btn = document.getElementById('download-btn');
       const hint = document.getElementById('download-hint');
       const repo = 'mattelo645/neonweb-browser';
 
       try {
-        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
-          headers: { 'Accept': 'application/vnd.github+json' }
-        });
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
         if (!res.ok) throw new Error('HTTP ' + res.status);
 
         const data = await res.json();
-        const exeAsset = (data.assets || []).find(a =>
-          a.name.toLowerCase().endsWith('.exe')
-        );
+        const exeAsset = (data.assets || []).find(a => a.name.toLowerCase().endsWith('.exe'));
 
         if (!exeAsset) {
-          hint.innerHTML = `В последнем релизе <strong>${data.tag_name || ''}</strong> не найден .exe — откроется страница релиза.`;
+          hint.innerHTML = `В релизе <strong>${data.tag_name || ''}</strong> нет .exe — откроется страница релиза.`;
           return;
         }
 
         btn.href = exeAsset.browser_download_url;
         btn.setAttribute('download', exeAsset.name);
-        btn.removeAttribute('target'); // скачиваем сразу, не открывая вкладку
+        btn.removeAttribute('target');
         hint.innerHTML = `Последний релиз: <strong>${data.tag_name || 'latest'}</strong> · файл <strong>${exeAsset.name}</strong>`;
       } catch (err) {
         hint.textContent = 'Прямая ссылка на .exe недоступна — откроется страница последнего релиза на GitHub.';
