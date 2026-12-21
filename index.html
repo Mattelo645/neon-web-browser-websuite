@@ -18,7 +18,6 @@
       scroll-behavior: smooth;
     }
 
-    /* Фоновые неоновые пятна */
     .bg-glow {
       position: fixed;
       inset: 0;
@@ -185,15 +184,10 @@
     .hint {
       margin-top: 2.2rem;
       font-size: 0.9rem;
-      color: #52525b;
+      color: #71717a;
+      min-height: 1.4em;
     }
-    .hint a {
-      color: #a1a1aa;
-      text-decoration: underline;
-      text-decoration-color: rgba(161, 161, 170, 0.4);
-      transition: color 0.2s;
-    }
-    .hint a:hover { color: #00e5ff; }
+    .hint strong { color: #00e5ff; font-weight: 600; }
 
     /* ===== ABOUT / TECH ===== */
     .section {
@@ -307,14 +301,36 @@
 
     /* ===== FOOTER ===== */
     footer {
-      padding: 36px 20px 42px;
+      padding: 40px 20px 48px;
       text-align: center;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       background: rgba(5, 1, 15, 0.75);
     }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+    .footer-links a {
+      color: #a1a1aa;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.25s ease;
+    }
+    .footer-links a:hover {
+      color: #fff;
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+    }
     footer .made-by {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 1.05rem;
+      font-weight: 800;
       letter-spacing: 0.04em;
       background: linear-gradient(135deg, #ff00e5, #00e5ff);
       -webkit-background-clip: text;
@@ -345,9 +361,10 @@
         <span class="badge"><span class="dot"></span>Chrome Extensions</span>
       </div>
 
+      <!-- Кнопка напрямую качает .exe из последнего релиза -->
       <a class="download-btn"
-         href="https://github.com/mattelo645/neonweb-browser"
-         target="_blank"
+         id="download-btn"
+         href="https://github.com/mattelo645/neonweb-browser/releases/latest"
          rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -357,9 +374,7 @@
         СКАЧАТЬ
       </a>
 
-      <p class="hint">
-        Откроется страница на <a href="https://github.com/mattelo645/neonweb-browser" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </p>
+      <p class="hint" id="download-hint">Загрузка информации о последнем релизе…</p>
     </section>
 
     <!-- О БРАУЗЕРЕ -->
@@ -418,11 +433,20 @@
 
   <!-- ПОДВАЛ -->
   <footer>
+    <div class="footer-links">
+      <a href="https://github.com/mattelo645/neonweb-browser" target="_blank" rel="noopener noreferrer">
+        GitHub проекта (браузер)
+      </a>
+      <a href="https://github.com/mattelo645/neon-web-browser-websuite" target="_blank" rel="noopener noreferrer">
+        GitHub сайта
+      </a>
+    </div>
     <div class="made-by">Сделано Neon soft-ware</div>
     <div class="copyright">Neon Web Browser © 2026</div>
   </footer>
 
   <script>
+    // Лайтбокс
     function openLightbox(el) {
       const img = el.querySelector('img');
       document.getElementById('lightbox-img').src = img.src;
@@ -434,6 +458,37 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
     });
+
+    // Автополучение .exe из последнего релиза GitHub
+    (async function loadLatestReleaseExe() {
+      const btn = document.getElementById('download-btn');
+      const hint = document.getElementById('download-hint');
+      const repo = 'mattelo645/neonweb-browser';
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        const data = await res.json();
+        const exeAsset = (data.assets || []).find(a =>
+          a.name.toLowerCase().endsWith('.exe')
+        );
+
+        if (!exeAsset) {
+          hint.innerHTML = `В последнем релизе <strong>${data.tag_name || ''}</strong> не найден .exe — откроется страница релиза.`;
+          return;
+        }
+
+        btn.href = exeAsset.browser_download_url;
+        btn.setAttribute('download', exeAsset.name);
+        btn.removeAttribute('target'); // скачиваем сразу, не открывая вкладку
+        hint.innerHTML = `Последний релиз: <strong>${data.tag_name || 'latest'}</strong> · файл <strong>${exeAsset.name}</strong>`;
+      } catch (err) {
+        hint.textContent = 'Прямая ссылка на .exe недоступна — откроется страница последнего релиза на GitHub.';
+      }
+    })();
   </script>
 </body>
 </html>
